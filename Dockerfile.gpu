@@ -1,0 +1,25 @@
+# Use NVIDIA’s CUDA 12.1 + cuDNN8 runtime on Ubuntu 22.04
+FROM nvidia/cuda:12.1-cudnn8-runtime-ubuntu22.04
+
+# Set working directory
+WORKDIR /workspace
+
+# Install Python and essential build tools
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      python3 python3-pip python3-dev build-essential && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy and install Python dependencies
+COPY requirements.txt .
+RUN pip3 install --no-cache-dir --upgrade pip && \
+    pip3 install --no-cache-dir -r requirements.txt
+
+# Copy your notebook and scripts
+COPY . .
+
+# (Optional) Expose Jupyter Notebook port
+EXPOSE 8888
+
+# Default command: kick off your notebook runner
+ENTRYPOINT ["bash", "run_notebook.sh"]

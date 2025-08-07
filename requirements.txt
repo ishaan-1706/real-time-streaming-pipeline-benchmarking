@@ -1,0 +1,22 @@
+# Core data + compute
+numpy>=1.23
+torch>=2.6.0+cu124       # match your Colab CUDA version
+psutil>=5.9
+pynvml>=12.0
+
+# Redis Streams
+redis>=4.4.0
+
+# Async support
+aiohttp                # pulled in by redis.asyncio
+papermill>=2.5.0       # to run .ipynb in Docker
+
+# Utilities & plotting
+pandas>=2.0
+matplotlib>=3.5
+seaborn>=0.13
+
+# Notebook I/O (pulled by papermill, but good to pin)
+nbformat
+nbconvert
+jupyter-client
